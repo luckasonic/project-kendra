@@ -1,0 +1,11 @@
+.env
+data/*
+!data/.gitkeep
+__pycache__/
+.ipynb_checkpoints/
+*.aux
+*.log
+*.out
+.venv/
+.DS_Store
+!data/events.csv
