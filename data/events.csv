@@ -1,0 +1,9 @@
+date,label,short,type,hypothesis,source_url
+2025-05-22,Claude 4 release (Opus 4 and Sonnet 4),Claude 4,model,exploratory: general_ai spikes,https://www.anthropic.com/news/claude-4
+2025-08-07,GPT-5 launch; GPT-4o pulled from ChatGPT (restored for paid users within days),GPT-5; 4o pulled,model,confirmatory: ai_partners spikes,https://openai.com/index/introducing-gpt-5/
+2025-08-26,Raine v. OpenAI wrongful-death lawsuit filed (chatbot and teen suicide),Raine lawsuit,legal,exploratory,https://news.bloomberglaw.com/litigation/openai-hit-with-suit-from-family-of-teen-who-died-by-suicide
+2025-10-14,Altman announces erotica for verified adults from December,Adult-content plan,policy,exploratory: ai_partners reacts,https://www.404media.co/chatgpt-erotica-age-gating-verified-adults/
+2025-11-18,Gemini 3 release,Gemini 3,model,exploratory: general_ai spikes,https://blog.google/products-and-platforms/products/gemini/gemini-3/
+2025-12-11,GPT-5.2 release,GPT-5.2,model,exploratory: general_ai spikes,https://techcrunch.com/2025/12/11/openai-fires-back-at-google-with-gpt-5-2-after-code-red-memo
+2026-01-29,OpenAI announces GPT-4o retirement from ChatGPT on 13 Feb,4o retirement announced,model,confirmatory: ai_partners spikes,https://openai.com/index/retiring-gpt-4o-and-older-models
+2026-02-13,GPT-4o retired from ChatGPT (day before Valentine's Day),4o retired,model,confirmatory: ai_partners spikes,https://help.openai.com/en/articles/20001051-retiring-gpt-4o-and-other-chatgpt-models
