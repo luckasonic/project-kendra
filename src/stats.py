@@ -16,8 +16,8 @@ import pandas as pd
 from sklearn.metrics import cohen_kappa_score, f1_score, precision_score, recall_score
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from helpers.lexicons import LABEL_TO_LEXICON, lexicon_flag  
-from merge_labels import LABELS  
+from helpers.lexicons import LABEL_TO_LEXICON, lexicon_flag  # noqa: E402
+from merge_labels import LABELS  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 RES = ROOT / 'results'

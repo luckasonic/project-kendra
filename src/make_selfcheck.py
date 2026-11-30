@@ -13,7 +13,8 @@ PER_CAT = 20
 
 
 def main():
-    frame = pd.read_parquet(ROOT / 'data' / 'label_frame.parquet', columns=['id', 'category_v2', 'text_cut'])
+    frame = pd.read_parquet(ROOT / 'data' / 'label_frame.parquet', columns=['id', 'category_v2', 'text_cut', 'phase'])
+    frame = frame[frame['phase'] == 1]  # drawn from the original 600-text frame; fixed so later phases do not change it
     s = frame.groupby('category_v2', group_keys=False).sample(PER_CAT, random_state=SEED)
     s = s.sample(frac=1, random_state=SEED).reset_index(drop=True)
     out = ROOT / 'data' / 'selfcheck_batches'
