@@ -1,0 +1,113 @@
+category_v2,group,theme,n,share
+ai_partners,consciousness,"how it works
+(tokens, prediction)",2008,0.13844621513944222
+ai_partners,consciousness,"what the AI said
+(its own words)",2008,0.08366533864541832
+ai_partners,consciousness,"relationship
+(love, bond)",2008,0.3929282868525896
+ai_partners,consciousness,"emergence
+(recursion, spiral)",2008,0.20816733067729085
+ai_partners,consciousness,"science and
+philosophy",2008,0.175796812749004
+ai_partners,consciousness,"ethics
+(rights, welfare)",2008,0.2295816733067729
+ai_partners,consciousness,"companies and
+guardrails",2008,0.1499003984063745
+ai_partners,other,"how it works
+(tokens, prediction)",50000,0.01696
+ai_partners,other,"what the AI said
+(its own words)",50000,0.03122
+ai_partners,other,"relationship
+(love, bond)",50000,0.20184
+ai_partners,other,"emergence
+(recursion, spiral)",50000,0.02142
+ai_partners,other,"science and
+philosophy",50000,0.0187
+ai_partners,other,"ethics
+(rights, welfare)",50000,0.02112
+ai_partners,other,"companies and
+guardrails",50000,0.04584
+ai_sentience,consciousness,"how it works
+(tokens, prediction)",14769,0.1729297853612296
+ai_sentience,consciousness,"what the AI said
+(its own words)",14769,0.03683390886315932
+ai_sentience,consciousness,"relationship
+(love, bond)",14769,0.09479314780960119
+ai_sentience,consciousness,"emergence
+(recursion, spiral)",14769,0.23312343422032636
+ai_sentience,consciousness,"science and
+philosophy",14769,0.22824835804726115
+ai_sentience,consciousness,"ethics
+(rights, welfare)",14769,0.12715823684745073
+ai_sentience,consciousness,"companies and
+guardrails",14769,0.07211050172658948
+ai_sentience,other,"how it works
+(tokens, prediction)",50000,0.06176
+ai_sentience,other,"what the AI said
+(its own words)",50000,0.01582
+ai_sentience,other,"relationship
+(love, bond)",50000,0.0456
+ai_sentience,other,"emergence
+(recursion, spiral)",50000,0.10878
+ai_sentience,other,"science and
+philosophy",50000,0.06554
+ai_sentience,other,"ethics
+(rights, welfare)",50000,0.03416
+ai_sentience,other,"companies and
+guardrails",50000,0.02516
+general_ai,consciousness,"how it works
+(tokens, prediction)",12290,0.1577705451586656
+general_ai,consciousness,"what the AI said
+(its own words)",12290,0.02937347436940602
+general_ai,consciousness,"relationship
+(love, bond)",12290,0.06794141578519121
+general_ai,consciousness,"emergence
+(recursion, spiral)",12290,0.09772172497965825
+general_ai,consciousness,"science and
+philosophy",12290,0.2113100081366965
+general_ai,consciousness,"ethics
+(rights, welfare)",12290,0.12644426362896663
+general_ai,consciousness,"companies and
+guardrails",12290,0.07013832384052075
+general_ai,other,"how it works
+(tokens, prediction)",50000,0.03272
+general_ai,other,"what the AI said
+(its own words)",50000,0.00674
+general_ai,other,"relationship
+(love, bond)",50000,0.01914
+general_ai,other,"emergence
+(recursion, spiral)",50000,0.00556
+general_ai,other,"science and
+philosophy",50000,0.02068
+general_ai,other,"ethics
+(rights, welfare)",50000,0.01442
+general_ai,other,"companies and
+guardrails",50000,0.0321
+mental_health,consciousness,"how it works
+(tokens, prediction)",22,0.22727272727272727
+mental_health,consciousness,"what the AI said
+(its own words)",22,0.09090909090909091
+mental_health,consciousness,"relationship
+(love, bond)",22,0.22727272727272727
+mental_health,consciousness,"emergence
+(recursion, spiral)",22,0.13636363636363635
+mental_health,consciousness,"science and
+philosophy",22,0.22727272727272727
+mental_health,consciousness,"ethics
+(rights, welfare)",22,0.045454545454545456
+mental_health,consciousness,"companies and
+guardrails",22,0.045454545454545456
+mental_health,other,"how it works
+(tokens, prediction)",27626,0.005936436690074568
+mental_health,other,"what the AI said
+(its own words)",27626,0.02392673568377615
+mental_health,other,"relationship
+(love, bond)",27626,0.09512777817997539
+mental_health,other,"emergence
+(recursion, spiral)",27626,0.008072105987113588
+mental_health,other,"science and
+philosophy",27626,0.031854050532107436
+mental_health,other,"ethics
+(rights, welfare)",27626,0.03869543183957142
+mental_health,other,"companies and
+guardrails",27626,0.004198943024686889
