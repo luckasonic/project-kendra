@@ -25,7 +25,9 @@ def main():
     src = ROOT / 'data' / ('sample_50k.parquet' if test else 'clean.parquet')
     df = pd.read_parquet(src, columns=['id', 'category_v2', 'subreddit', 'author', 'created_dt', 'n_words', 'text'])
     df = df[(df['category_v2'] == 'ai_partners') & (df['n_words'] >= 15) & df['text'].notna()]
-    used = set(pd.read_parquet(ROOT / 'data' / 'label_frame.parquet', columns=['id'])['id'])
+    # the grief frame was drawn before frame phase 3 existed: exclude only phases 1-2 so it stays reproducible
+    lf = pd.read_parquet(ROOT / 'data' / 'label_frame.parquet', columns=['id', 'phase'])
+    used = set(lf.loc[lf['phase'] <= 2, 'id'])
     df = df[~df['id'].isin(used)]
     day = df['created_dt'].dt.floor('D')
     ev = pd.read_csv(ROOT / 'data' / 'events.csv', parse_dates=['date'])

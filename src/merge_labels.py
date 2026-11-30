@@ -48,7 +48,9 @@ def main():
     counts.to_csv(ROOT / 'results' / 'label_counts.csv')
     print('rows', len(df))
     print(counts.to_string())
-    print(df.groupby('category_v2')['stance'].value_counts().unstack(fill_value=0).to_string())
+    st = df.groupby('category_v2')['stance'].value_counts().unstack(fill_value=0)
+    st.to_csv(ROOT / 'results' / 'stance_counts.csv')
+    print(st.to_string())
 
 
 if __name__ == '__main__':
