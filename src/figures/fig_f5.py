@@ -77,7 +77,7 @@ def main():
                   f"Bigger than {pct:.0f}% of ordinary weeks, but not significant after testing 8 events "
                   f"(q = {q:.2f}). Without r/MyBoyfriendIsAI, jump 1 is {no_mb:.1f}x.", wrap=70)
     fig.subplots_adjust(top=th - 0.06, bottom=0.18, left=0.09, right=0.97)
-    source_note(fig, 'Jump 3 looks low because its "before" weeks already follow event 2. Source: Reddit.')
+    source_note(fig, 'Jump 3 looks low because its "before" weeks already follow event 2.')
     print(save(fig, 'fig_f5_event_study'))
 
 

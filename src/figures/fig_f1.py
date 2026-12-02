@@ -53,7 +53,7 @@ def main():
                   f"Bubble = subreddit, size = all posts and comments ({t['records'].sum() / 1e6:.1f}M). "
                   f"Pink: AI-partner communities.", wrap=70)
     fig.subplots_adjust(top=th - 0.02, bottom=0.15, left=0.1)
-    source_note(fig, 'Source: Reddit, 10 subreddits, May 2025 - Aug 2026.')
+    source_note(fig, '10 subreddits, May 2025 - Aug 2026.')
     print(save(fig, 'fig_f1_dataset_map'))
     print(t.to_string(index=False))
 

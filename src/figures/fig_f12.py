@@ -1,5 +1,5 @@
 '''f12: how reliable are the labels? agreement (cohen's kappa) of a blind second claude read (80 texts) and of the
-hw3 keyword lists (1,600 texts) with the main labels. reads results/validation.csv.
+hw3 keyword lists (all labelled texts) with the main labels. reads results/validation.csv.
 note: a consistency check between two claude passes, NOT a human validation.'''
 import sys
 from pathlib import Path
@@ -60,10 +60,10 @@ def main():
     n_lex = int((lex['kappa'] >= PASS).sum())
     lex_word = 'none' if n_lex == 0 else str(n_lex)
     top = headline(fig, f'A blind re-read backs {n_pass} of {len(LABELS)} labels. Old keyword lists: {lex_word}',
-                   'Pink: second Claude read of 80 posts (band = 95% range). Grey: hw3 keyword lists on 1,600 posts.',
+                   f'Pink: second Claude read of 80 posts (band = 95% range). Grey: hw3 keyword lists on {int(lex["n"].max()):,} posts.',
                    wrap=70)
     fig.subplots_adjust(left=0.2, right=0.75, bottom=0.19, top=top - 0.03)
-    source_note(fig, 'A consistency check between two Claude reads, not a check by human coders. Source: Reddit, May 2025 - Aug 2026.')
+    source_note(fig, 'A consistency check between two Claude reads, not a check by human coders.')
     print(save(fig, 'fig_f12_label_reliability'))
 
 

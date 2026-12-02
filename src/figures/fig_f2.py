@@ -21,7 +21,7 @@ def bar_with_range(ax, y, r, color, bold=False):
     ax.barh(y, v, height=0.62, color=color, zorder=2)
     if hi > 0:
         ax.plot([lo, hi], [y, y], color=INK, lw=0.9, zorder=3, solid_capstyle='butt')
-    ax.text(max(hi, v) + 0.8, y, f'{v:.0f}%', va='center', fontsize=9 if bold else 8,
+    ax.text(max(hi, v) + 0.8, y, (f'{v:.1f}%' if 0 < v < 1 else f'{v:.0f}%'), va='center', fontsize=9 if bold else 8,
             fontweight='bold' if bold else 'normal', color=INK)
 
 
@@ -62,10 +62,10 @@ def main():
 
     none = 'none' if base['positives'] == 0 else f"{int(base['positives'])} of {int(base['n'])}"
     top = headline(fig, f'1 in {one_in} AI-sentience posts talks "spiral". General AI: {none}',
-             'Posts with mystical "awakening / recursion" language. 400 per community; line = 95% range',
+             f'Posts with mystical "awakening / recursion" language. {int(base["n"]):,} per community; line = 95% range',
              wrap=70)
     fig.subplots_adjust(left=0.14, right=0.95, bottom=0.13, top=top - 0.06)
-    source_note(fig, 'Source: Reddit, May 2025 - Aug 2026. Labels by Claude, checked by a second blind pass (see Methods).')
+    source_note(fig, 'Labels by Claude, checked by a second blind pass (see Methods).')
     print(save(fig, 'fig_f2_spiral_prevalence'))
 
 

@@ -53,6 +53,7 @@ def main():
         far &= np.abs((day - d).dt.days.to_numpy()) > 21
     m['stratum'] = [stratum_of(dd, f) for dd, f in zip(day, far)]
     m = m.dropna(subset=['stratum'])[['id', 'stratum', 'model_grief']]
+    m = m[~m['id'].isin(g['id'])]  # a text in both frames counts once (grief-frame label kept)
     m['source'] = 'main_frame'
     allg = pd.concat([g, m], ignore_index=True)
 
@@ -69,7 +70,7 @@ def main():
     test = pd.DataFrame([{'share_events': a.mean(), 'n_events': len(a), 'share_control': b.mean(),
                           'n_control': len(b), 'diff_pp': (a.mean() - b.mean()) * 100,
                           'ratio': a.mean() / b.mean(), 'p_fisher': p}])
-    test.round(4).to_csv(ROOT / 'results' / 'f6_test.csv', index=False)
+    test.to_csv(ROOT / 'results' / 'f6_test.csv', index=False, float_format='%.6g')
     pd.DataFrame(QUOTES, columns=['stratum', 'quote']).to_csv(ROOT / 'results' / 'f6_quotes.csv', index=False)
     print(t.round(3).to_string())
     print(test.round(3).to_string(index=False))

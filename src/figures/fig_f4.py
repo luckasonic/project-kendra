@@ -92,8 +92,16 @@ def main():
     ax.grid(axis='x', visible=False)
     ax.set_ylim(-0.5, 2.75)
 
-    th = headline(fig, f"One in ten authors writes {t10['share_of_spiral_posts'] * 100:.0f}% of the spiral talk",
-                  f"r/ArtificialSentience. Same as their share of all posts ({t10['share_of_all_posts'] * 100:.0f}%); "
+    less = t10['spiral_hi'] < t10['share_of_all_posts']
+    title = (f"Not a few loud accounts: the top 10% write {t10['share_of_spiral_posts'] * 100:.0f}% of the spiral talk"
+             if less else f"One in ten authors writes {t10['share_of_spiral_posts'] * 100:.0f}% of the spiral talk")
+    th = headline(fig, title,
+                  f"r/ArtificialSentience. "
+                  + (f"Same as their share of all posts ({t10['share_of_all_posts'] * 100:.0f}%); "
+                     if t10['spiral_lo'] <= t10['share_of_all_posts'] <= t10['spiral_hi'] else
+                     f"A bit less than their share of all posts ({t10['share_of_all_posts'] * 100:.0f}%); "
+                     if t10['spiral_hi'] < t10['share_of_all_posts'] else
+                     f"More than their share of all posts ({t10['share_of_all_posts'] * 100:.0f}%); ") +
                   f"{t10['sincere_share_of_their_spiral'] * 100:.0f}% of it reads as sincere.", wrap=70)
     fig.subplots_adjust(top=th - 0.05, bottom=0.17, left=0.15, right=0.96)
     source_note(fig, f"Spiral share estimated from {len(sp)} spiral posts in the labelled sample; top 10% range "

@@ -46,7 +46,7 @@ def main():
     test = pd.DataFrame([{'share_2025': a.mean(), 'n_2025': len(a), 'share_2026': b.mean(), 'n_2026': len(b),
                           'diff_pp': (a.mean() - b.mean()) * 100, 'diff_lo_pp': np.percentile(boots, 2.5) * 100,
                           'diff_hi_pp': np.percentile(boots, 97.5) * 100, 'p_fisher': p}])
-    test.round(4).to_csv(ROOT / 'results' / 'f3_trend_test.csv', index=False)
+    test.to_csv(ROOT / 'results' / 'f3_trend_test.csv', index=False, float_format='%.6g')
     print(m.round(3).to_string())
     print(test.round(3).to_string(index=False))
 
@@ -61,7 +61,7 @@ def main():
     ax.set_yticks([0, 10, 20, 30, 40], ['0%', '10%', '20%', '30%', '40%'])
     ax.set_ylabel('posts with spiral talk')
     lo_s, hi_s = m['share_3m'].min() * 100, m['share_3m'].max() * 100
-    ax.text(x[6], 34, f'stays between {lo_s:.0f}% and {hi_s:.0f}%', ha='center', va='bottom', fontsize=8,
+    ax.text(x[6], 34, f'3-month share: {lo_s:.0f}% to {hi_s:.0f}%', ha='center', va='bottom', fontsize=8,
             fontweight='bold', color=HIGHLIGHT)
 
     ev = pd.read_csv(ROOT / 'data' / 'events.csv').set_index('date')
@@ -88,9 +88,16 @@ def main():
                    'last3_mean_volume': round(last3), 'shrink_share': round(shrink, 4),
                    'share_3m_min': round(lo_s / 100, 4), 'share_3m_max': round(hi_s / 100, 4)}]).to_csv(
         ROOT / 'results' / 'f3_volume_shrink.csv', index=False)
-    th = headline(fig, f'The crowd shrank by {shrink * 100:.0f}%. The spiral talk stayed',
+    if clear:
+        title = (f"The crowd shrank by {shrink * 100:.0f}%. Spiral talk fell less: "
+                 f"{t['share_2025'] * 100:.0f}% to {t['share_2026'] * 100:.0f}% of posts")
+        note = f"significant, p = {t['p_fisher']:.3f}"
+    else:
+        title = f'The crowd shrank by {shrink * 100:.0f}%. The spiral talk stayed'
+        note = 'change not significant'
+    th = headline(fig, title,
                   f"Top: share of AI-sentience posts with spiral language ({t['share_2025'] * 100:.0f}% in 2025, "
-                  f"{t['share_2026'] * 100:.0f}% in 2026, change not significant). Bottom: posts per month.",
+                  f"{t['share_2026'] * 100:.0f}% in 2026, {note}). Bottom: posts per month.",
                   wrap=70)
     fig.subplots_adjust(top=th - 0.02, bottom=0.12, left=0.11, right=0.97)
     source_note(fig, f"Line: 3-month average, band: 95% range, dots: single months. {int(m['count'].sum())} labelled "
