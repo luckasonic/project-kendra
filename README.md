@@ -25,7 +25,7 @@ src/figures/           one script per figure: fig_f1.py ... fig_f12.py, fig_beli
 src/helpers/           shared code: style.py (figure style), preprocess.py (raw dumps -> csv),
                        to_parquet.py, lexicons.py, compact_to_json.py, dataset_summary.py, build_notebook.py
 data/                  derived data, not in git (except events.csv)
-docs/                  labelling_prompt.md: the codebook used for every label
+docs/                  labelling_prompt.md, and the report
 results/               small csv files behind every number and chart
 figures/               final charts, pdf + png at 300 dpi
 notebooks/             eda.ipynb (exploration), report.ipynb (analysis story)
